@@ -1,0 +1,4 @@
+# What the post shows of Mertz 0.4.0. traumerei.mid is https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504
+traumerei:
+  run: mertz traumerei.mid -o -
+  lines: ["1-3", "6-6", "9-16"]

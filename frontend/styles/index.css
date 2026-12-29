@@ -356,6 +356,9 @@ a:hover { color: var(--dusk-blue); }
 .post-body ul, .post-body ol { margin-bottom: 20px; padding-left: 24px; }
 .post-body li { font-size: 15px; line-height: 1.8; margin-bottom: 8px; }
 .post-body img { max-width: 100%; height: auto; margin: 24px 0; }
+.audio-player { margin: 24px 0; padding: 16px 20px; background: var(--paper-warm); border-left: 3px solid var(--mystic-purple); }
+.audio-player figcaption { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.audio-player audio { display: block; width: 100%; accent-color: var(--mystic-purple); }
 .post-body table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
 .post-body th { text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--warm-stone); color: var(--dusk-blue); }
 .post-body td { padding: 10px 12px; border-bottom: 1px solid var(--warm-stone); }
