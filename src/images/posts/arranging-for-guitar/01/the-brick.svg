@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="Inter, system-ui, sans-serif">
+<rect width="100%" height="100%" rx="10" fill="#f3ede2"/>
+<text x="28" y="36" font-size="24" fill="#1f1b1a" text-anchor="start" font-weight="600" font-style="normal">How often did it agree with the humans?</text>
+<g transform="translate(0 -110) rotate(0) scale(1)">
+<rect x="130" y="268" width="240" height="162" rx="0" fill="#5b48a0" stroke="none" stroke-width="1.5"/>
+<rect x="385" y="278" width="240" height="152" rx="0" fill="#c2612c" stroke="none" stroke-width="1.5"/>
+<text x="250" y="324" font-size="34" fill="#f3ede2" text-anchor="middle" font-weight="700" font-style="normal">96.5%</text>
+<text x="505" y="324" font-size="34" fill="#f3ede2" text-anchor="middle" font-weight="700" font-style="normal">95%</text>
+<text x="250" y="358" font-size="22" fill="#f3ede2" text-anchor="middle" font-weight="400" font-style="normal">studied 36 pieces</text>
+<text x="505" y="358" font-size="22" fill="#f3ede2" text-anchor="middle" font-weight="400" font-style="normal">always takes</text>
+<text x="505" y="386" font-size="22" fill="#f3ede2" text-anchor="middle" font-weight="400" font-style="normal">the lowest fret</text>
+<g transform="translate(250 245) rotate(0) scale(1.25)">
+<rect x="-50" y="-32" width="100" height="50" rx="10" fill="#c9c0e2" stroke="#1f1b1a" stroke-width="1.5"/>
+<text x="0" y="1" font-size="22" fill="#1f1b1a" text-anchor="middle" font-weight="600" font-style="normal">Mertz</text>
+</g>
+<path d="M 432 212 L 456 188 L 602 188 L 578 212 Z" fill="#d98a62" stroke="#1f1b1a" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 578 212 L 602 188 L 602 252 L 578 277 Z" fill="#a04c20" stroke="#1f1b1a" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432" y="212" width="146" height="65" rx="1" fill="#c2612c" stroke="#1f1b1a" stroke-width="1.5"/>
+<text x="505" y="253" font-size="24" fill="#f3ede2" text-anchor="middle" font-weight="600" font-style="normal">a brick</text>
+</g>
+</svg>

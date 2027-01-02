@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" width="760" height="580" font-family="Inter, system-ui, sans-serif">
+<rect width="100%" height="100%" rx="10" fill="#f3ede2"/>
+<rect x="0" y="300" width="760" height="280" rx="0" fill="#ddd0b8" stroke="none" stroke-width="1.5"/>
+<line x1="0" y1="300" x2="760" y2="300" stroke="#7a5638" stroke-width="6" opacity="1" stroke-linecap="round"/>
+<text x="732" y="258" font-size="22" fill="#7a5638" text-anchor="end" font-weight="600" font-style="normal">the guitar&#39;s</text>
+<text x="732" y="284" font-size="22" fill="#7a5638" text-anchor="end" font-weight="600" font-style="normal">lowest string</text>
+<text x="28" y="560" font-size="24" fill="#1f1b1a" text-anchor="start" font-weight="600" font-style="normal">Where Rachmaninoff put them</text>
+<text x="28" y="36" font-size="24" fill="#1f1b1a" text-anchor="start" font-weight="600" font-style="normal">Where the guitar can reach them</text>
+<line x1="130" y1="360" x2="130" y2="290" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="3 7"/>
+<line x1="130" y1="290" x2="135.2" y2="298.6" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="130" y1="290" x2="124.8" y2="298.6" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<g transform="translate(130 420) rotate(0) scale(0.68)">
+<path d="M -8 -62 C -8 -74 8 -74 8 -62" fill="none" stroke="#7a5638" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -13 -60 C -36 -54 -34 -8 -52 22 L 52 22 C 34 -8 36 -54 13 -60 Z" fill="#ecc9b2" stroke="#1f1b1a" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -48 12 L 48 12" fill="none" stroke="#f3ede2" stroke-width="3" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="30" rx="11" ry="11" fill="#1f1b1a" stroke="none" stroke-width="2" opacity="1"/>
+</g>
+<g transform="translate(130 252) rotate(0) scale(0.68)">
+<path d="M -8 -62 C -8 -74 8 -74 8 -62" fill="none" stroke="#7a5638" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -13 -60 C -36 -54 -34 -8 -52 22 L 52 22 C 34 -8 36 -54 13 -60 Z" fill="#c2612c" stroke="#1f1b1a" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -48 12 L 48 12" fill="none" stroke="#f3ede2" stroke-width="3" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="30" rx="11" ry="11" fill="#1f1b1a" stroke="none" stroke-width="2" opacity="1"/>
+</g>
+<text x="130" y="423" font-size="22" fill="#1f1b1a" text-anchor="middle" font-weight="700" font-style="normal">A</text>
+<text x="130" y="255" font-size="22" fill="#f3ede2" text-anchor="middle" font-weight="700" font-style="normal">A</text>
+<line x1="300" y1="374" x2="300" y2="304" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="3 7"/>
+<line x1="300" y1="304" x2="305.2" y2="312.6" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="300" y1="304" x2="294.8" y2="312.6" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<g transform="translate(300 434) rotate(0) scale(0.68)">
+<path d="M -8 -62 C -8 -74 8 -74 8 -62" fill="none" stroke="#7a5638" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -13 -60 C -36 -54 -34 -8 -52 22 L 52 22 C 34 -8 36 -54 13 -60 Z" fill="#ecc9b2" stroke="#1f1b1a" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -48 12 L 48 12" fill="none" stroke="#f3ede2" stroke-width="3" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="30" rx="11" ry="11" fill="#1f1b1a" stroke="none" stroke-width="2" opacity="1"/>
+</g>
+<g transform="translate(300 266) rotate(0) scale(0.68)">
+<path d="M -8 -62 C -8 -74 8 -74 8 -62" fill="none" stroke="#7a5638" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -13 -60 C -36 -54 -34 -8 -52 22 L 52 22 C 34 -8 36 -54 13 -60 Z" fill="#c2612c" stroke="#1f1b1a" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -48 12 L 48 12" fill="none" stroke="#f3ede2" stroke-width="3" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="30" rx="11" ry="11" fill="#1f1b1a" stroke="none" stroke-width="2" opacity="1"/>
+</g>
+<text x="300" y="437" font-size="22" fill="#1f1b1a" text-anchor="middle" font-weight="700" font-style="normal">G#</text>
+<text x="300" y="269" font-size="22" fill="#f3ede2" text-anchor="middle" font-weight="700" font-style="normal">G#</text>
+<line x1="470" y1="472" x2="470" y2="234" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="3 7"/>
+<line x1="470" y1="234" x2="475.2" y2="242.6" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="470" y1="234" x2="464.8" y2="242.6" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<g transform="translate(470 364) rotate(0) scale(0.68)">
+<path d="M -13 -60 C -36 -54 -34 -8 -52 22 L 52 22 C 34 -8 36 -54 13 -60 Z" fill="#ddd0b8" stroke="#6a6068" stroke-width="2" opacity="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+</g>
+<text x="522" y="356" font-size="22" fill="#6a6068" text-anchor="start" font-weight="400" font-style="normal">one octave up</text>
+<text x="522" y="382" font-size="22" fill="#6a6068" text-anchor="start" font-weight="400" font-style="normal">is still too low</text>
+<g transform="translate(470 532) rotate(0) scale(0.68)">
+<path d="M -8 -62 C -8 -74 8 -74 8 -62" fill="none" stroke="#7a5638" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -13 -60 C -36 -54 -34 -8 -52 22 L 52 22 C 34 -8 36 -54 13 -60 Z" fill="#ecc9b2" stroke="#1f1b1a" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -48 12 L 48 12" fill="none" stroke="#f3ede2" stroke-width="3" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="30" rx="11" ry="11" fill="#1f1b1a" stroke="none" stroke-width="2" opacity="1"/>
+</g>
+<g transform="translate(470 196) rotate(0) scale(0.68)">
+<path d="M -8 -62 C -8 -74 8 -74 8 -62" fill="none" stroke="#7a5638" stroke-width="5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -13 -60 C -36 -54 -34 -8 -52 22 L 52 22 C 34 -8 36 -54 13 -60 Z" fill="#c2612c" stroke="#1f1b1a" stroke-width="2.5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M -48 12 L 48 12" fill="none" stroke="#f3ede2" stroke-width="3" opacity="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="0" cy="30" rx="11" ry="11" fill="#1f1b1a" stroke="none" stroke-width="2" opacity="1"/>
+</g>
+<text x="470" y="535" font-size="22" fill="#1f1b1a" text-anchor="middle" font-weight="700" font-style="normal">C#</text>
+<text x="470" y="199" font-size="22" fill="#f3ede2" text-anchor="middle" font-weight="700" font-style="normal">C#</text>
+<text x="544" y="198" font-size="64" fill="#c2612c" text-anchor="middle" font-weight="800" font-style="normal">?</text>
+</svg>

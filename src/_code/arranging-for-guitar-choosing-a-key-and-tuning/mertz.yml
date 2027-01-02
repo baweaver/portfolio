@@ -1,0 +1,6 @@
+the_whole_prelude:
+  run: mertz prelude.mid -o -
+  lines: ["2-3", "6-7", "11-18"]
+everything_that_fits:
+  run: mertz prelude.mid --difficulty full -o -
+  lines: ["2-3", "6-6", "10-17"]

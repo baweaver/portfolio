@@ -53,3 +53,7 @@
 - id: ozymandias-on-rails
   title: "Ozymandias on Rails"
   prefix: "Ozymandias on Rails"
+
+- id: arranging-for-guitar
+  title: "Arranging for Guitar in Ruby"
+  prefix: "Arranging for Guitar in Ruby"

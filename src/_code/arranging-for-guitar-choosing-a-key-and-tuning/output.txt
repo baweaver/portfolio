@@ -1,0 +1,55 @@
+# segment: first_tab
+E|---0-3-|
+B|-1-----|
+G|-------|
+D|-------|
+A|-----3-|
+E|-------|
+# end: first_tab
+
+# segment: in_the_hall
+E|-----------------------------------------------------|
+B|-----------------------------------------------------|
+G|-----------------------------------------2-0-------0-|
+D|-------0-2---2-1---1-0---0-------0-2---2-----2---2---|
+A|-0-2-3-----3-----2-----1---0-2-3-----3---------3-----|
+E|-----------------------------------------------------|
+# end: in_the_hall
+
+# segment: brick_goes_up
+E|-2-5-10-1-|
+B|----------|
+G|----------|
+D|----------|
+A|----------|
+E|----------|
+# end: brick_goes_up
+
+# segment: hand_stays
+E|-------10----|
+B|----10-------|
+G|-11-------10-|
+D|-------------|
+A|-------------|
+E|-------------|
+# end: hand_stays
+
+# segment: falling_homes_result
++1 in drop D    A#2 A2 D2    2 open
++3 in standard  C3 B2 E2     1 open
++5 in standard  D3 C#3 F#2   1 open
+-6 in standard  D#3 D3 G2    1 open
++2 in drop D    B2 A#2 D#2   0 open
++3 in drop D    C3 B2 E2     0 open
++4 in standard  C#3 C3 F2    0 open
++4 in drop D    C#3 C3 F2    0 open
+# end: falling_homes_result
+
+# segment: three_big_bells
+E|-6-5---|
+B|-----3-|
+G|---2---|
+D|-8---0-|
+A|---0---|
+D|-8---0-|
+# end: three_big_bells
