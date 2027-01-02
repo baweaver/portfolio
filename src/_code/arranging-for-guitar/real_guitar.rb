@@ -44,6 +44,8 @@ module Arranging
     SILENT = 3.0
     # As a share of how often the lowest note of a file swings.
     UNDER_THE_NOTE = 0.7
+    # The filter can't look for hiss as faint as this is, so it's made louder for that and then softer again.
+    WITHOUT_HISS = "volume=24dB,afftdn=nr=40:nf=-46,volume=-24dB"
     # As a share of the loudest sample around it, for the first one of a note.
     STRUCK = 0.25
     # The whole guitar is a bit flat, in half steps.
@@ -158,10 +160,12 @@ module Arranging
       end
     end
 
-    # Without the rumble of the building, which is below the lowest note and louder than what's left of it after a while.
+    # Without the rumble of the building, which is below the lowest note and louder than what's left of it after a while,
+    # and without the hiss of the microphones. Each note is made as loud as the others later on, and the hiss with it, so
+    # it would change from note to note.
     def read(file)
       rumble = "highpass=f=#{(Sound.swings(range(file).first) * UNDER_THE_NOTE).round}"
-      filters = ([rumble] * 3).join(",")
+      filters = [*[rumble] * 3, WITHOUT_HISS].join(",")
       decoder = %W[ffmpeg -v error -i #{file} -af #{filters} -ac 1 -ar #{Sound::RATE} -f f32le -]
       IO.popen(decoder, "rb", &:read).unpack("e*").map { |sample| sample * Sound::SIXTEEN_BITS }
     end
