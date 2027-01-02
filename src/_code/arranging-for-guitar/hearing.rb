@@ -8,6 +8,7 @@ module Arranging
     def played(name)
       made = nil
       allow(Sound).to receive(:samples) { |notes, **| made = notes }
+      allow(RealGuitar).to receive(:of_notes) { |notes, **| made = notes }
       Recordings.public_send(name)
       made
     end

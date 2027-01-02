@@ -17,10 +17,10 @@ module Arranging
       tune = Fingering::MOUNTAIN_KING.zip(starts, GRIEGS_LENGTHS).map do |name, start, length|
         Note.new(pitch: Pitch.number(name), start: start / 2.0, length: length / 2.0)
       end
-      Sound.samples(tune, tempo: 112)
+      RealGuitar.of_notes(tune, tempo: 112)
     end
 
-    def three_as = Sound.samples(line("A2 - A3 - A4 - A2+A3+A4 - - -"), tempo: 80)
+    def three_as = RealGuitar.of_notes(line("A2 - A3 - A4 - A2+A3+A4 - - -"), tempo: 80)
 
     def major_scale = Sound.samples(line("C4 D4 E4 F4 G4 A4 B4 - . . C5 - -"), tempo: 100)
 
@@ -30,5 +30,6 @@ module Arranging
     end
 
     ALL.concat(%i[mountain_king_in_a_minor three_as major_scale minor_scales])
+    REAL.concat(%i[mountain_king_in_a_minor three_as])
   end
 end

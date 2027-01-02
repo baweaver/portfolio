@@ -24,10 +24,10 @@ module Arranging
     end
 
     it "writes an MP3 file into the site's folder" do
-      allow(Recordings).to receive(:three_as).and_return([0.0])
-      expect(IO).to receive(:popen).with(array_including("ffmpeg", Recordings.file(:three_as)), "wb").and_yield(StringIO.new)
+      allow(Recordings).to receive(:major_scale).and_return([0.0])
+      expect(IO).to receive(:popen).with(array_including("ffmpeg", Recordings.file(:major_scale)), "wb").and_yield(StringIO.new)
 
-      Recordings.write(:three_as)
+      Recordings.write(:major_scale)
     end
   end
 end

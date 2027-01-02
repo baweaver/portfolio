@@ -18,12 +18,15 @@ module Arranging
     Take = Data.define(:samples, :pitch)
 
     LOUD = :loud
+    MEDIUM = :medium
     SOFT = :soft
     # Which recordings those are. The three high strings get a bit sharp when they're struck as hard as they can be. The
     # softest recordings are so quiet that they'd turn gritty when they're made louder, so the medium ones are used.
-    RECORDED = { LOUD => ->(string) { string > 3 ? "ff" : "mf" }, SOFT => ->(_) { "mf" } }.freeze
+    RECORDED = { LOUD => ->(string) { string > 3 ? "ff" : "mf" }, MEDIUM => ->(_) { "mf" }, SOFT => ->(_) { "mf" } }.freeze
     # How loud each one ends up, since the quiet chords of a prelude can't be as quiet as the real ones in a headphone.
-    LEVELS = { LOUD => 1.0, SOFT => 0.3 }.freeze
+    LEVELS = { LOUD => 1.0, MEDIUM => 1.0, SOFT => 0.3 }.freeze
+    # And next to a tune, what accompanies it.
+    UNDER_A_TUNE = 0.55
     STRINGS = { 1 => "sul_E", 2 => "sulB", 3 => "sulG", 4 => "sulD", 5 => "sulA", 6 => "sulE" }.freeze
     FLATS = { "Db" => "C#", "Eb" => "D#", "Gb" => "F#", "Ab" => "G#", "Bb" => "A#" }.freeze
 
@@ -48,7 +51,12 @@ module Arranging
     # How much a wave has to look like itself to be a note.
     ALIKE = 0.93
     FADE_IN = 130
+    HIGHEST_FRET = 9
+    # In half steps, with some room for how flat the guitar is.
+    NEIGHBORS = 2.5
+    OUT_OF_REACH = 100.0
     # Seconds.
+    LONG = 1.0
     RELEASE = 0.14
     BRUSH = 0.012
     TAIL = 1.6
@@ -57,20 +65,61 @@ module Arranging
 
     def folder = ENV.fetch("IOWA_GUITAR")
 
-    def samples(struck, guitar:, tempo: 60)
+    # Notes that don't say where to play them, as Sound.samples takes them. loudness tells how loud each is, from 0 to 1.
+    def of_notes(notes, tempo: 60, loudness: ->(_note) { 1.0 })
+      struck = notes.to_h do |note|
+        place = note.length * 60.0 / tempo < LONG ? place_for(note.pitch) : ringing_place(note.pitch)
+        [Struck.new(place:, start: note.start, length: note.length, touch: MEDIUM), loudness.(note)]
+      end
+      samples(struck.keys, guitar: Guitar.new, tempo:, loudness: struck)
+    end
+
+    # A tab that Mertz wrote with -o tab.json.
+    def of_tab(tab)
+      beat = tab.fetch("beat").to_f
+      struck = tab.fetch("steps").flat_map { |step| step["notes"].map { |note| [step["at"], note] } }.to_h do |at, note|
+        place = Place.new(string: 6 - note["string"], fret: note["fret"])
+        [
+          Struck.new(place:, start: at / beat, length: (note["stop"] - at) / beat, touch: MEDIUM),
+          note["tune"] ? 1.0 : UNDER_A_TUNE
+        ]
+      end
+      tuning = tab.fetch("tuning").reverse.each.with_index(1).to_h { |pitch, string| [string, Pitch.name(pitch)] }
+      samples(struck.keys, guitar: Guitar.new(tuning:), tempo: tab.dig("tempos", 0, 1), loudness: struck)
+    end
+
+    # On every guitar some notes die away at once, where the wood swings along. A long one goes to the string on which the
+    # most is left of it after a while.
+    def ringing_place(pitch)
+      places = Guitar.new.places(pitch).select { |place| place.fret <= HIGHEST_FRET }
+      return place_for(pitch) if places.empty?
+
+      places.max_by do |place|
+        samples = take(place, touch: MEDIUM).samples
+        strength(samples[Sound::RATE, WINDOW].to_a << 0.0) / strength(samples.first(Sound::RATE / 2))
+      end
+    end
+
+    # Where the string is the longest. A piano goes past both ends of a guitar, and there the closest string is made to.
+    def place_for(pitch)
+      string, open = Guitar.new.tuning.find { |_, open| open <= pitch } || Guitar.new.tuning.min_by(&:last)
+      Place.new(string:, fret: pitch - open)
+    end
+
+    def samples(struck, guitar:, tempo: 60, loudness: ->(_struck) { 1.0 })
       beat = 60.0 / tempo
       mixed = Array.new(((struck.map(&:stop).max * beat + TAIL) * Sound::RATE).ceil, 0.0)
       struck.group_by(&:start).each_value do |chord|
         chord.sort_by { |one| -one.place.string }.each_with_index do |one, place|
           first = ((one.start * beat + place * BRUSH) * Sound::RATE).round
-          add(mixed, note(one, guitar:, seconds: one.length * beat), first:)
+          add(mixed, note(one, guitar:, seconds: one.length * beat), first:, loudness: loudness[one])
         end
       end
       Sound.evened_out(mixed)
     end
 
-    def add(mixed, sound, first:)
-      sound.first(mixed.size - first).each_with_index { |sample, at| mixed[first + at] += sample }
+    def add(mixed, sound, first:, loudness: 1.0)
+      sound.first(mixed.size - first).each_with_index { |sample, at| mixed[first + at] += sample * loudness }
     end
 
     def note(one, guitar:, seconds:)
@@ -81,10 +130,25 @@ module Arranging
       stopped(sound, after: (seconds * Sound::RATE).round).map { |sample| sample * level }
     end
 
-    # The recording of that string at that fret, or the closest one that there is.
+    # The recording of that string at that fret, or one from nearby if that one swells after it was struck. A fret further
+    # away is as bad as a decibel of that.
     def take(place, touch:)
       wanted = Pitch.number(Guitar::STANDARD.fetch(place.string)) + place.fret
-      takes(place.string, RECORDED.fetch(touch).(place.string)).min_by { |take| (take.pitch - wanted).abs }
+      takes(place.string, RECORDED.fetch(touch).(place.string)).min_by do |take|
+        away = (take.pitch - wanted).abs
+        away > NEIGHBORS ? OUT_OF_REACH + away : away + swelling(take)
+      end
+    end
+
+    # By how many decibels it gets louder again at the most, in tenths of a second. A string should only get softer.
+    def swelling(take)
+      @swelling ||= {}.compare_by_identity
+      @swelling[take] ||= begin
+        levels = take.samples.drop(WINDOW).first(Sound::RATE * 3 / 2).each_slice(WINDOW * 2).map do |window|
+          20 * Math.log10(strength(window) + 1)
+        end
+        levels.each_cons(2).map { |one, other| [other - one, 0].max }.max || OUT_OF_REACH
+      end
     end
 
     def takes(string, recorded)

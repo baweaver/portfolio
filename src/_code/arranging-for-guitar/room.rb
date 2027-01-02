@@ -13,8 +13,10 @@ module Arranging
     LASTS = 1.8
     # How much of the brightness is gone when they've died away, from 0 to 1.
     DULLED = 0.93
-    # How much of the sound in the end is the room.
+    # How much of the sound in the end is the room. A note that sounds alone gets less of it, because it can hear its own
+    # echo: the two swell and fade against each other.
     SHARE = 0.22
+    FOR_A_TUNE = 0.08
 
     module_function
 
@@ -37,18 +39,20 @@ module Arranging
     end
 
     # Writes an MP3 file with the samples in the room.
-    def write(samples, file:)
+    def write(samples, file:, share: SHARE)
       Tempfile.create(["clap", ".wav"]) do |room|
         room.binmode
         room.write(Sound.wav(clap))
         room.flush
-        IO.popen(%W[ffmpeg -loglevel error -y -i - -i #{room.path} -filter_complex #{FILTER} -b:a 128k #{file}], "wb") do |ffmpeg|
+        IO.popen(%W[ffmpeg -loglevel error -y -i - -i #{room.path} -filter_complex #{filter(share)} -b:a 128k #{file}], "wb") do |ffmpeg|
           ffmpeg.write(Sound.wav(samples))
         end
       end
     end
 
-    FILTER = "[0]asplit[near][far];[far][1]afir=gtype=none:irnorm=-1[echo];" \
-      "[near][echo]amix=weights=#{1 - SHARE} #{SHARE}:normalize=0".freeze
+    def filter(share)
+      "[0]asplit[near][far];[far][1]afir=gtype=none:irnorm=-1[echo];" \
+        "[near][echo]amix=weights=#{1 - share} #{share}:normalize=0"
+    end
   end
 end

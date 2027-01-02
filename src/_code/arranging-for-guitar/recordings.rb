@@ -1,15 +1,19 @@
 # frozen_string_literal: true
 
+require_relative "real_guitar"
+require_relative "room"
 require_relative "sound"
 
 module Arranging
   # What the recordings in the posts have in common. Each post has a played.rb with its own. Write all of them with
   #   ruby src/_code/arranging-for-guitar/write_recordings.rb
-  # or give the names of the ones you want. It needs ffmpeg for the MP3 files. A few older recordings were made with
-  # Mertz.
+  # or give the names of the ones you want. It needs ffmpeg for the MP3 files, and for those in REAL the recordings that
+  # RealGuitar asks for.
   module Recordings
     PAUSE = 1.0
     ALL = []
+    # Those that are played on a real guitar. The rest are on a string that's made of arithmetic.
+    REAL = []
     FOLDER = File.expand_path("../../audio/posts/arranging-for-guitar", __dir__)
 
     module_function
@@ -47,7 +51,12 @@ module Arranging
 
     def file(name) = "#{FOLDER}/#{name.to_s.tr("_", "-")}.mp3"
 
+    # Each note until the end of its beat at least, as the strings of a guitar ring into each other.
+    def let_ring(notes, beats: 1.0) = notes.map { |note| note.with(length: [note.length, beats].max) }
+
     def write(name)
+      return Room.write(public_send(name), file: file(name), share: Room::FOR_A_TUNE) if REAL.include?(name)
+
       IO.popen(%W[ffmpeg -loglevel error -y -i - -b:a 64k #{file(name)}], "wb") do |ffmpeg|
         ffmpeg.write(Sound.wav(public_send(name)))
       end

@@ -12,7 +12,7 @@ I still remember hearing it for the first time, Rachmaninoff's prelude in C# min
 
 <%= render Shared::AudioPlayer.new(file: "arranging-for-guitar/opening.mp3", title: "Rachmaninoff's Prelude in C sharp minor, the opening, on one guitar") %>
 
-> **Note**: The recordings of the prelude in this post are played on a real nylon string guitar, note by note, using the [Musical Instrument Samples](https://theremin.music.uiowa.edu/MISguitar.html) from the University of Iowa Electronic Music Studios. Thank you to Lawrence Fritts, who created the collection, and to Brian Penkrot, who played the guitar for it.
+> **Note**: The recordings in this post are played on a real nylon string guitar, note by note, using the [Musical Instrument Samples](https://theremin.music.uiowa.edu/MISguitar.html) from the University of Iowa Electronic Music Studios. Thank you to Lawrence Fritts, who created the collection, and to Brian Penkrot, who played the guitar for it.
 
 A question I've had for the longest time was whether or not such a piece could even be attempted on the guitar. As mentioned in <%= post_link "the intro", slug: "introducing-mertz-and-rosettab" %>, Rachmaninoff has a penchant for using _all_ of the piano, especially on the bass end, so compressing it into a guitar tune is quite a feat. What you just heard is an attempt distilled automatically by Mertz, my library for transcribing music for guitar.
 
@@ -342,8 +342,7 @@ If you want the bells as low and as big as they can be, take the full version. I
 - [`Mertz::Arranging::Piano::PlanDraft`](https://github.com/baweaver/mertz/blob/main/lib/mertz/arranging/piano/plan_draft.rb) and [`Mertz::Arranging::Solo::Reducer`](https://github.com/baweaver/mertz/blob/main/lib/mertz/arranging/solo/reducer.rb) are how Mertz chooses a key and a tuning for a whole piece.
 - [`Mertz::Guitar::Solver`](https://github.com/baweaver/mertz/blob/main/lib/mertz/guitar/solver.rb) chooses the places for a whole piece without trying every combination.
 - [Hori, Kameoka and Sagayama: Input-Output HMM Applied to Automatic Arrangement for Guitars](https://doi.org/10.2197/ipsjjip.21.264) (2013) is where Mertz gets the rule that a note may be left out or change its octave, and nothing else.
-- [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html), created by Lawrence Fritts, is where the guitar in the recordings of the prelude comes from. Brian Penkrot played every note of a Raimundo 118 for it, and the samples are free to use for any project.
-- [Karplus and Strong: Digital Synthesis of Plucked-String and Drum Timbres](https://doi.org/10.2307/3680062) (1983) is the method behind the other recordings on this page, which are played on a string made of arithmetic.
+- [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html), created by Lawrence Fritts, is where the guitar in the recordings comes from. Brian Penkrot played every note of a Raimundo 118 for it, and the samples are free to use for any project.
 
 ## Wrapping up
 
