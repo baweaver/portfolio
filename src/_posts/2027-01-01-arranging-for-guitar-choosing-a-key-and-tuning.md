@@ -8,13 +8,13 @@ series: "arranging-for-guitar"
 description: "Every note has several places on a guitar, and Rachmaninoff's bells are too low for all of them. This post builds from a fret lookup to a search over 24 keys and tunings, in plain Ruby."
 ---
 
-I still remember hearing it for the first time, Rachmaninoff's prelude in C# minor. It was one of the songs that convinced me, however poorly, to attempt to play piano. The opening is unmistakable, three bells ringing low enough to rattle your headphones, and it's no wonder it's also called the "Bells of Moscow":
+I still remember hearing it for the first time, Rachmaninoff's prelude in C# minor. It was one of the songs that convinced me, however poorly, to attempt to play piano. The opening is unmistakable, three bells ringing low enough to rattle your headphones, and it's no wonder it's also called the "Bells of Moscow". If you haven't heard it before, here's [Rousseau playing it on the piano](https://www.youtube.com/watch?v=sCtixpIWBto), and here's [Rachmaninoff himself in 1919](https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_performs_Rachmaninoff%27s_Prelude_in_C_sharp_minor,_Op._3.ogg).
+
+A question I've had for the longest time was whether or not such a piece could even be attempted on the guitar. As mentioned in <%= post_link "the intro", slug: "introducing-mertz-and-rosettab" %>, Rachmaninoff has a penchant for using _all_ of the piano, especially on the bass end, so compressing it into a guitar tune is quite a feat. Here's an attempt at the opening distilled automatically by Mertz, my library for transcribing music for guitar:
 
 <%= render Shared::AudioPlayer.new(file: "arranging-for-guitar/opening.mp3", title: "Rachmaninoff's Prelude in C sharp minor, the opening, on one guitar") %>
 
 > **Note**: The recordings in this post are played on a real nylon string guitar, note by note, using the [Musical Instrument Samples](https://theremin.music.uiowa.edu/MISguitar.html) from the University of Iowa Electronic Music Studios. Thank you to Lawrence Fritts, who created the collection, and to Brian Penkrot, who played the guitar for it.
-
-A question I've had for the longest time was whether or not such a piece could even be attempted on the guitar. As mentioned in <%= post_link "the intro", slug: "introducing-mertz-and-rosettab" %>, Rachmaninoff has a penchant for using _all_ of the piano, especially on the bass end, so compressing it into a guitar tune is quite a feat. What you just heard is an attempt distilled automatically by Mertz, my library for transcribing music for guitar.
 
 Before Mertz, I had a folder of random guitar tabs that I was getting tired of organizing. What started as cleanup ended up becoming the basis for Mertz and Rosettab, and this article series is about how I got there.
 

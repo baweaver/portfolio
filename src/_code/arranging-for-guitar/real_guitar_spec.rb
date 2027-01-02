@@ -6,6 +6,8 @@ require_relative "room"
 module Arranging
   # The recordings aren't here, so a string made of arithmetic stands in for them.
   RSpec.describe RealGuitar do
+    before { RealGuitar.instance_variable_set(:@cleanest, nil) }
+
     def string(name, length: 3.0, start: 0.0) = Note.new(pitch: Pitch.number(name), start:, length:)
 
     let(:scale) do
@@ -46,18 +48,20 @@ module Arranging
       expect(places.map { |place| [place.string, place.fret] }).to eq([[1, 0], [2, 3], [6, -16]])
     end
 
-    it "plays a long note where it rings the longest" do
-      loud, soft = [0.5, 0.01].map { |left| Array.new(Sound::RATE, 1.0) + Array.new(Sound::RATE, left) }
+    it "plays a note on the string where it's the loudest next to the hiss" do
+      random = Random.new(1)
       allow(RealGuitar).to receive(:take) do |place, **|
-        RealGuitar::Take.new(samples: place.string == 4 ? loud : soft, pitch: 57)
+        hiss = place.string == 4 ? 1 : 10
+        RealGuitar::Take.new(samples: fading.each_with_index.map { |loud, at| loud * Math.sin(at / 50.0) + random.rand(-hiss..hiss) }, pitch: 57)
       end
 
-      expect(RealGuitar.ringing_place(Pitch.number("A3"))).to eq(Place.new(string: 4, fret: 7))
+      expect(RealGuitar.cleanest(Pitch.number("A3")).first).to eq(Place.new(string: 4, fret: 7))
     end
 
     it "plays the tab that Mertz wrote, with the tune above the rest" do
       note = { "string" => 5, "fret" => 3, "stop" => 96, "tune" => true }
       tab = { "tuning" => [38, 45, 50, 55, 59, 64], "beat" => 48, "tempos" => [[0, 72.0]], "steps" => [{ "at" => 48, "notes" => [note, { "string" => 0, "fret" => 0, "stop" => 144 }] }] }
+      allow(RealGuitar).to receive(:cleaner_touch).and_return(RealGuitar::MEDIUM)
       expect(RealGuitar).to receive(:samples) do |struck, guitar:, tempo:, loudness:|
         expect(struck.map { |one| [one.place.string, one.place.fret, one.start, one.length] }).to eq([[1, 3, 1.0, 1.0], [6, 0, 1.0, 2.0]])
         expect([guitar.lowest, tempo, *loudness.values]).to eq([38, 72.0, 1.0, RealGuitar::UNDER_A_TUNE])

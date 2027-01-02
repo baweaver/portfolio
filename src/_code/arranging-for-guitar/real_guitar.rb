@@ -19,12 +19,13 @@ module Arranging
 
     LOUD = :loud
     MEDIUM = :medium
+    HARD = :hard
     SOFT = :soft
     # Which recordings those are. The three high strings get a bit sharp when they're struck as hard as they can be. The
     # softest recordings are so quiet that they'd turn gritty when they're made louder, so the medium ones are used.
-    RECORDED = { LOUD => ->(string) { string > 3 ? "ff" : "mf" }, MEDIUM => ->(_) { "mf" }, SOFT => ->(_) { "mf" } }.freeze
+    RECORDED = { LOUD => ->(string) { string > 3 ? "ff" : "mf" }, MEDIUM => ->(_) { "mf" }, HARD => ->(_) { "ff" }, SOFT => ->(_) { "mf" } }.freeze
     # How loud each one ends up, since the quiet chords of a prelude can't be as quiet as the real ones in a headphone.
-    LEVELS = { LOUD => 1.0, MEDIUM => 1.0, SOFT => 0.3 }.freeze
+    LEVELS = { LOUD => 1.0, MEDIUM => 1.0, HARD => 1.0, SOFT => 0.3 }.freeze
     # And next to a tune, what accompanies it.
     UNDER_A_TUNE = 0.55
     STRINGS = { 1 => "sul_E", 2 => "sulB", 3 => "sulG", 4 => "sulD", 5 => "sulA", 6 => "sulE" }.freeze
@@ -44,21 +45,21 @@ module Arranging
     SILENT = 3.0
     # As a share of how often the lowest note of a file swings.
     UNDER_THE_NOTE = 0.7
-    # The filter can't look for hiss as faint as this is, so it's made louder for that and then softer again.
-    WITHOUT_HISS = "volume=24dB,afftdn=nr=40:nf=-46,volume=-24dB"
     # As a share of the loudest sample around it, for the first one of a note.
     STRUCK = 0.25
     # The whole guitar is a bit flat, in half steps.
     FLAT = 0.17
     # How much a wave has to look like itself to be a note.
     ALIKE = 0.93
-    FADE_IN = 130
-    HIGHEST_FRET = 9
+    FADE_IN = 441
+    RUN_UP = 8820
+    HIGHEST_FRET = 14
+    # How many times the difference from one sample to the next is taken, which leaves only what is very high.
+    NOISE_ORDER = 4
     # In half steps, with some room for how flat the guitar is.
     NEIGHBORS = 2.5
     OUT_OF_REACH = 100.0
     # Seconds.
-    LONG = 1.0
     RELEASE = 0.14
     BRUSH = 0.012
     TAIL = 1.6
@@ -70,8 +71,8 @@ module Arranging
     # Notes that don't say where to play them, as Sound.samples takes them. loudness tells how loud each is, from 0 to 1.
     def of_notes(notes, tempo: 60, loudness: ->(_note) { 1.0 })
       struck = notes.to_h do |note|
-        place = note.length * 60.0 / tempo < LONG ? place_for(note.pitch) : ringing_place(note.pitch)
-        [Struck.new(place:, start: note.start, length: note.length, touch: MEDIUM), loudness.(note)]
+        place, touch = cleanest(note.pitch)
+        [Struck.new(place:, start: note.start, length: note.length, touch:), loudness.(note)]
       end
       samples(struck.keys, guitar: Guitar.new, tempo:, loudness: struck)
     end
@@ -82,7 +83,7 @@ module Arranging
       struck = tab.fetch("steps").flat_map { |step| step["notes"].map { |note| [step["at"], note] } }.to_h do |at, note|
         place = Place.new(string: 6 - note["string"], fret: note["fret"])
         [
-          Struck.new(place:, start: at / beat, length: (note["stop"] - at) / beat, touch: MEDIUM),
+          Struck.new(place:, start: at / beat, length: (note["stop"] - at) / beat, touch: cleaner_touch(place)),
           note["tune"] ? 1.0 : UNDER_A_TUNE
         ]
       end
@@ -90,16 +91,25 @@ module Arranging
       samples(struck.keys, guitar: Guitar.new(tuning:), tempo: tab.dig("tempos", 0, 1), loudness: struck)
     end
 
-    # On every guitar some notes die away at once, where the wood swings along. A long one goes to the string on which the
-    # most is left of it after a while.
-    def ringing_place(pitch)
-      places = Guitar.new.places(pitch).select { |place| place.fret <= HIGHEST_FRET }
-      return place_for(pitch) if places.empty?
-
-      places.max_by do |place|
-        samples = take(place, touch: MEDIUM).samples
-        strength(samples[Sound::RATE, WINDOW].to_a << 0.0) / strength(samples.first(Sound::RATE / 2))
+    # The string and the touch with the least noise around the note: the hiss of the microphones, which a string that's
+    # played hard is further above, and the crack of one that's played so hard that it hits the frets. Nothing takes the
+    # noise out, since that takes some of the guitar with it.
+    def cleanest(pitch)
+      @cleanest ||= {}
+      @cleanest[pitch] ||= begin
+        places = Guitar.new.places(pitch).select { |place| place.fret <= HIGHEST_FRET }
+        places = [place_for(pitch)] if places.empty?
+        places.product([MEDIUM, HARD]).max_by { |place, touch| over_the_noise(take(place, touch:)) }
       end
+    end
+
+    def cleaner_touch(place) = [MEDIUM, HARD].max_by { |touch| over_the_noise(take(place, touch:)) }
+
+    # In decibels, for as long as most notes last. A nylon string has little to say that high up.
+    def over_the_noise(take)
+      heard = take.samples.first(Sound::RATE * 3 / 4)
+      high = NOISE_ORDER.times.reduce(heard) { |sound, _| sound.each_cons(2).map { |one, other| other - one } }
+      20 * Math.log10(strength(heard) / (strength(high) + 1e-9))
     end
 
     # Where the string is the longest. A piano goes past both ends of a guitar, and there the closest string is made to.
@@ -160,12 +170,10 @@ module Arranging
       end
     end
 
-    # Without the rumble of the building, which is below the lowest note and louder than what's left of it after a while,
-    # and without the hiss of the microphones. Each note is made as loud as the others later on, and the hiss with it, so
-    # it would change from note to note.
+    # Without the rumble of the building, which is below the lowest note and louder than what's left of it after a while.
     def read(file)
       rumble = "highpass=f=#{(Sound.swings(range(file).first) * UNDER_THE_NOTE).round}"
-      filters = [*[rumble] * 3, WITHOUT_HISS].join(",")
+      filters = ([rumble] * 3).join(",")
       decoder = %W[ffmpeg -v error -i #{file} -af #{filters} -ac 1 -ar #{Sound::RATE} -f f32le -]
       IO.popen(decoder, "rb", &:read).unpack("e*").map { |sample| sample * Sound::SIXTEEN_BITS }
     end
@@ -187,9 +195,32 @@ module Arranging
       pieces
         .select { |_, _, pitch| pitch && within.cover?((pitch + FLAT).round) }
         .chunk_while { |one, other| (one.last - other.last).abs < 0.5 }
-        .map { |same| exactly(samples[same.first[0]...same.last[1]], pitch: same.first.last) }
+        .map { |same| exactly(above_the_rumble(samples, same.first[0]...same.last[1], pitch: same.first.last), pitch: same.first.last) }
         .group_by { |take| (take.pitch + FLAT).round }
         .map { |_, same| same.max_by { |take| take.samples.size } }
+    end
+
+    # A higher note than the lowest of its file still has the part of the rumble that's between the two. It comes in
+    # bursts, and sounds like a worn record. The filter starts a bit early, so that it has settled when the note comes.
+    def above_the_rumble(samples, part, pitch:)
+      early = [part.begin, RUN_UP].min
+      cut_off = Sound.swings(pitch) * UNDER_THE_NOTE
+      3.times.reduce(samples[part.begin - early...part.end]) { |sound, _| high_pass(sound, cut_off) }.drop(early)
+    end
+
+    # Butterworth's filter with two poles.
+    def high_pass(samples, hertz)
+      turn = 2 * Math::PI * hertz / Sound::RATE
+      width = Math.sin(turn) / Math.sqrt(2)
+      here = (1 + Math.cos(turn)) / 2 / (1 + width)
+      back, further = 2 * Math.cos(turn) / (1 + width), (width - 1) / (1 + width)
+      one = two = heard = before = 0.0
+      samples.map do |sample|
+        now = here * (sample - 2 * one + two) + back * heard + further * before
+        two, one = one, sample
+        before, heard = heard, now
+        now
+      end
     end
 
     # Where it gets louder the most, in windows that aren't too close to each other.
